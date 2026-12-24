@@ -275,6 +275,8 @@
       return;
     }
     form.hidden = true;
+    var fh = document.getElementById('form-heading');
+    if (fh) fh.hidden = true;
     result.hidden = false;
     result.focus();
     live.textContent = 'Gotcha. Happy December Fool!';
