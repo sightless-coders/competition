@@ -59,7 +59,7 @@
     <li>Second prize: Rs 50,000.</li>
     <li>Third prize: Rs 25,000.</li>
   </ol>
-  <p>To take part, complete the entry form below and upload a recording of your audition. We look forward to hearing you.</p>
+  <p>To take part, complete the entry form below and upload your audition recording. We look forward to hearing you.</p>
 
   <section class="card" aria-labelledby="form-heading">
     <h2 id="form-heading">Entry form</h2>
@@ -165,10 +165,10 @@
       <div class="step" data-step="audition" hidden>
         <fieldset>
           <legend>Audition recording</legend>
-          <label for="audition">Add a recording of your audition.</label>
+          <label for="audition">Add your audition recording.</label>
           <input id="audition" name="audition" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" required aria-required="true" aria-describedby="audition-hint audition-err">
-          <p class="hint" id="audition-hint">MP3, WAV, M4A, AAC or OGG.</p>
-          <p class="hint" id="audition-err" hidden>Add a recording of your audition to send your entry.</p>
+          <p class="hint" id="audition-hint">This is the recording the judges will hear. MP3, WAV, M4A, AAC or OGG.</p>
+          <p class="hint" id="audition-err" hidden>Add your audition recording to send your entry.</p>
         </fieldset>
       </div>
 
@@ -283,7 +283,7 @@
     if (step === 'audition') {
       var files = document.getElementById('audition').files;
       var okFile = files && files.length > 0;
-      showError('audition-err', !okFile, 'Add a recording of your audition to send your entry.');
+      showError('audition-err', !okFile, 'Add your audition recording to send your entry.');
       return okFile;
     }
     if (step === 'email') {
