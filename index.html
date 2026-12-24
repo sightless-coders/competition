@@ -165,9 +165,6 @@
     </div>
   </section>
 
-  <footer>
-    <p>Nothing typed into this page leaves your device. There is no server behind it.</p>
-  </footer>
 </main>
 
 <script>
@@ -270,6 +267,13 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var list = active();
+    if (current < list.length - 1) {
+      if (!valid(list[current])) return;
+      current++;
+      render(true);
+      return;
+    }
     form.hidden = true;
     result.hidden = false;
     result.focus();
