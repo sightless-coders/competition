@@ -68,7 +68,7 @@
         <fieldset>
           <legend>Full name</legend>
           <label for="name">Full name</label>
-          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-err">
+          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-err">
           <p class="hint" id="name-err" hidden>Enter your full name to go on.</p>
         </fieldset>
       </div>
@@ -112,7 +112,7 @@
         <fieldset>
           <legend>Email address</legend>
           <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err">
+          <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="email-err">
           <p class="hint" id="email-err" hidden>That email address does not look right. Check it and try again.</p>
         </fieldset>
       </div>
@@ -219,21 +219,27 @@
     }
   }
 
-  function showError(id, show) {
+  function showError(id, show, message) {
     var err = document.getElementById(id);
     if (err) err.hidden = !show;
+    var field = document.getElementById(id.replace('-err', ''));
+    if (field) {
+      if (show) { field.setAttribute('aria-invalid', 'true'); }
+      else { field.removeAttribute('aria-invalid'); }
+    }
+    if (show && message) { live.textContent = message; if (field) field.focus(); }
   }
 
   function valid(step) {
     if (step === 'name') {
       var ok = document.getElementById('name').value.trim().length > 0;
-      showError('name-err', !ok);
+      showError('name-err', !ok, 'Enter your full name to go on.');
       return ok;
     }
     if (step === 'email') {
       var v = document.getElementById('email').value.trim();
       var ok2 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      showError('email-err', !ok2);
+      showError('email-err', !ok2, 'That email address does not look right. Check it and try again.');
       return ok2;
     }
     return true;
