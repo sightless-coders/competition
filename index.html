@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapa Records Online Music Competition for Blind Musicians 2026</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { background: #f4efec; color: #1b1b1b; }
+  body { font-family: Georgia, "Times New Roman", serif; line-height: 1.6; margin: 0; padding: 0 1rem 4rem; }
+  main { max-width: 38rem; margin: 0 auto; }
+  header { padding: 2rem 0 1rem; border-bottom: 1px solid #d9cfc7; margin-bottom: 1.5rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .5rem; }
+  h2 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+  .kicker { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: #7a6a5e; margin: 0 0 .75rem; }
+  .when { font-weight: bold; }
+  p { margin: .75rem 0; }
+  ol.prizes { padding-left: 1.25rem; }
+  .card { background: #fffdfa; border: 1px solid #ddd2c8; border-radius: .6rem; padding: 1.25rem; margin: 1.5rem 0; }
+  .progress { font-size: .9rem; color: #7a6a5e; margin: 0 0 1rem; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+  legend { font-weight: bold; font-size: 1.05rem; padding: 0; margin-bottom: .5rem; }
+  label { display: block; margin: .5rem 0 .25rem; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select {
+    width: 100%; box-sizing: border-box; font: inherit; padding: .6rem .7rem;
+    border: 1px solid #b9a99b; border-radius: .35rem; background: #fff;
+  }
+  .row { display: flex; gap: .75rem; }
+  .row > div { flex: 1; }
+  .choice { display: flex; align-items: center; gap: .5rem; margin: .35rem 0; }
+  .choice label { margin: 0; }
+  input[type="radio"], input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+  .buttons { display: flex; gap: .75rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  button { font: inherit; padding: .65rem 1.2rem; border-radius: .35rem; border: 1px solid #1b1b1b; cursor: pointer; }
+  button.primary { background: #1b1b1b; color: #fffdfa; }
+  button.secondary { background: transparent; color: #1b1b1b; }
+  .hint { font-size: .9rem; color: #6b5c50; margin: .25rem 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .reveal { border-left: 4px solid #1b1b1b; padding: .25rem 0 .25rem 1rem; }
+  .reveal h2 { margin-top: 0; }
+  footer { margin-top: 3rem; font-size: .85rem; color: #7a6a5e; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Online competition</p>
+    <h1>Lapa Records Online Music Competition for Blind Musicians 2026</h1>
+    <p class="when">28 December 2026, 2:00 PM</p>
+  </header>
+
+  <p>Lapa Records gives you a chance to show the world what you can do. On 28 December 2026, blind and visually impaired musicians from across the country will come together for an online music competition, beginning at 2:00 PM.</p>
+  <p>Whether you sing or play, there is a place for you on that stage. Vocalists are welcome, and instrumentalists may perform on the flute, guitar, mouth organ, harmonium, melodica, ukulele, tabla or violin.</p>
+  <ol class="prizes">
+    <li>First prize: Rs 75,000, together with a contract with Lapa Records to publish your music.</li>
+    <li>Second prize: Rs 50,000.</li>
+    <li>Third prize: Rs 25,000.</li>
+  </ol>
+  <p>To take part, complete the entry form below and upload a recording of your audition. We look forward to hearing you.</p>
+
+  <section class="card" aria-labelledby="form-heading">
+    <h2 id="form-heading">Entry form</h2>
+    <form id="entry" novalidate>
+      <p class="progress" id="progress">Step 1 of 6</p>
+      <div id="live" class="sr" role="status" aria-live="polite"></div>
+
+      <div class="step" data-step="name">
+        <fieldset>
+          <legend>Full name</legend>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-err">
+          <p class="hint" id="name-err" hidden>Enter your full name to go on.</p>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="dob" hidden>
+        <fieldset>
+          <legend>Date of birth</legend>
+          <div class="row">
+            <div>
+              <label for="day">Day</label>
+              <input id="day" name="day" type="number" min="1" max="31" inputmode="numeric">
+            </div>
+            <div>
+              <label for="month">Month</label>
+              <select id="month" name="month">
+                <option value="">Select month</option>
+                <option>January</option><option>February</option><option>March</option>
+                <option>April</option><option>May</option><option>June</option>
+                <option>July</option><option>August</option><option>September</option>
+                <option>October</option><option>November</option><option>December</option>
+              </select>
+            </div>
+            <div>
+              <label for="year">Year</label>
+              <input id="year" name="year" type="number" min="1900" max="2026" inputmode="numeric">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="phone" hidden>
+        <fieldset>
+          <legend>Phone number</legend>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" value="+91 " autocomplete="tel" aria-describedby="phone-hint">
+          <p class="hint" id="phone-hint">The country code +91 is already filled in. Add your number after it.</p>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="email" hidden>
+        <fieldset>
+          <legend>Email address</legend>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err">
+          <p class="hint" id="email-err" hidden>That email address does not look right. Check it and try again.</p>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="category" hidden>
+        <fieldset>
+          <legend>Category</legend>
+          <div class="choice"><input id="cat-vocal" name="category" type="radio" value="Vocal"><label for="cat-vocal">Vocal</label></div>
+          <div class="choice"><input id="cat-inst" name="category" type="radio" value="Instrumental"><label for="cat-inst">Instrumental</label></div>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="instrument" hidden>
+        <fieldset>
+          <legend>Instrument</legend>
+          <div class="choice"><input id="i-flute" name="instrument" type="radio" value="Flute"><label for="i-flute">Flute</label></div>
+          <div class="choice"><input id="i-guitar" name="instrument" type="radio" value="Guitar"><label for="i-guitar">Guitar</label></div>
+          <div class="choice"><input id="i-mouth" name="instrument" type="radio" value="Mouth organ"><label for="i-mouth">Mouth organ</label></div>
+          <div class="choice"><input id="i-harmonium" name="instrument" type="radio" value="Harmonium"><label for="i-harmonium">Harmonium</label></div>
+          <div class="choice"><input id="i-melodica" name="instrument" type="radio" value="Melodica"><label for="i-melodica">Melodica</label></div>
+          <div class="choice"><input id="i-ukulele" name="instrument" type="radio" value="Ukulele"><label for="i-ukulele">Ukulele</label></div>
+          <div class="choice"><input id="i-tabla" name="instrument" type="radio" value="Tabla"><label for="i-tabla">Tabla</label></div>
+          <div class="choice"><input id="i-violin" name="instrument" type="radio" value="Violin"><label for="i-violin">Violin</label></div>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="audition" hidden>
+        <fieldset>
+          <legend>Audition recording</legend>
+          <label for="audition">Add a recording of your audition.</label>
+          <input id="audition" name="audition" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" aria-describedby="audition-hint">
+          <p class="hint" id="audition-hint">MP3, WAV, M4A, AAC or OGG.</p>
+        </fieldset>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="secondary" id="back" hidden>Back</button>
+        <button type="button" class="primary" id="next">Next</button>
+        <button type="submit" class="primary" id="submit" hidden>Submit entry</button>
+      </div>
+    </form>
+
+    <div id="result" hidden tabindex="-1">
+      <div class="reveal">
+        <h2>Gotcha. Happy December Fool!</h2>
+        <p>There is no Lapa Records. No prizes, no contract, no audition at 2 PM on the 28th. The only real thing here was the time you spent filling it in, and we thank you for your service.</p>
+        <p>Your government ID, phone number, email and recording were never stored, never sent and never seen by anyone. They vanished the instant you pressed Submit entry, which is more than most forms can honestly promise.</p>
+        <p>Now pass it on. Send this to the friend who forwards you every competition link with three exclamation marks. They have earned it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Nothing typed into this page leaves your device. There is no server behind it.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var steps = ['name', 'dob', 'phone', 'email', 'category', 'instrument', 'audition'];
+  var form = document.getElementById('entry');
+  var progress = document.getElementById('progress');
+  var live = document.getElementById('live');
+  var back = document.getElementById('back');
+  var next = document.getElementById('next');
+  var submit = document.getElementById('submit');
+  var result = document.getElementById('result');
+  var current = 0;
+  var instrumental = false;
+
+  function active() {
+    return steps.filter(function (s) { return s !== 'instrument' || instrumental; });
+  }
+
+  function label(step) {
+    return {
+      name: 'Full name', dob: 'Date of birth', phone: 'Phone number', email: 'Email address',
+      category: 'Category', instrument: 'Instrument', audition: 'Audition recording'
+    }[step];
+  }
+
+  function firstField(step) {
+    var el = form.querySelector('.step[data-step="' + step + '"]');
+    if (!el) return null;
+    return el.querySelector('input:not([type="radio"]), select, input[type="radio"]');
+  }
+
+  function render(announce) {
+    var list = active();
+    if (current >= list.length) current = list.length - 1;
+    steps.forEach(function (s) {
+      var el = form.querySelector('.step[data-step="' + s + '"]');
+      el.hidden = list[current] !== s;
+    });
+    var total = list.length;
+    progress.textContent = 'Step ' + (current + 1) + ' of ' + total;
+    back.hidden = current === 0;
+    next.hidden = current === total - 1;
+    submit.hidden = current !== total - 1;
+    if (announce) {
+      live.textContent = 'Step ' + (current + 1) + ' of ' + total + ', ' + label(list[current]);
+      var f = firstField(list[current]);
+      if (f) f.focus();
+    }
+  }
+
+  function showError(id, show) {
+    var err = document.getElementById(id);
+    if (err) err.hidden = !show;
+  }
+
+  function valid(step) {
+    if (step === 'name') {
+      var ok = document.getElementById('name').value.trim().length > 0;
+      showError('name-err', !ok);
+      return ok;
+    }
+    if (step === 'email') {
+      var v = document.getElementById('email').value.trim();
+      var ok2 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      showError('email-err', !ok2);
+      return ok2;
+    }
+    return true;
+  }
+
+  next.addEventListener('click', function () {
+    var list = active();
+    if (!valid(list[current])) return;
+    current++;
+    render(true);
+  });
+
+  back.addEventListener('click', function () {
+    current = Math.max(0, current - 1);
+    render(true);
+  });
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'category') {
+      var want = e.target.value === 'Instrumental';
+      if (want !== instrumental) {
+        instrumental = want;
+        live.textContent = want ? 'Instrument step added. There are now 7 steps.' : 'Instrument step removed. There are now 6 steps.';
+        render(false);
+      }
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.hidden = true;
+    result.hidden = false;
+    result.focus();
+    live.textContent = 'Gotcha. Happy December Fool!';
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>
