@@ -289,6 +289,7 @@
       render(true);
       return;
     }
+    if (!valid(list[current])) return;
     form.hidden = true;
     var fh = document.getElementById('form-heading');
     if (fh) fh.hidden = true;
