@@ -103,8 +103,9 @@
         <fieldset>
           <legend>Phone number</legend>
           <label for="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" value="+91 " autocomplete="tel" aria-describedby="phone-hint">
+          <input id="phone" name="phone" type="tel" value="+91 " autocomplete="tel" required aria-required="true" aria-describedby="phone-hint phone-err">
           <p class="hint" id="phone-hint">The country code +91 is already filled in. Add your number after it.</p>
+          <p class="hint" id="phone-err" hidden>Add your phone number to go on.</p>
         </fieldset>
       </div>
 
@@ -143,8 +144,9 @@
         <fieldset>
           <legend>Audition recording</legend>
           <label for="audition">Add a recording of your audition.</label>
-          <input id="audition" name="audition" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" aria-describedby="audition-hint">
+          <input id="audition" name="audition" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" required aria-required="true" aria-describedby="audition-hint audition-err">
           <p class="hint" id="audition-hint">MP3, WAV, M4A, AAC or OGG.</p>
+          <p class="hint" id="audition-err" hidden>Add a recording of your audition to send your entry.</p>
         </fieldset>
       </div>
 
@@ -232,6 +234,18 @@
       var ok = document.getElementById('name').value.trim().length > 0;
       showError('name-err', !ok, 'Enter your full name to go on.');
       return ok;
+    }
+    if (step === 'phone') {
+      var digits = document.getElementById('phone').value.replace(/[^0-9]/g, '');
+      var okPhone = digits.length >= 10;
+      showError('phone-err', !okPhone, 'Add your phone number to go on.');
+      return okPhone;
+    }
+    if (step === 'audition') {
+      var files = document.getElementById('audition').files;
+      var okFile = files && files.length > 0;
+      showError('audition-err', !okFile, 'Add a recording of your audition to send your entry.');
+      return okFile;
     }
     if (step === 'email') {
       var v = document.getElementById('email').value.trim();
