@@ -29,6 +29,8 @@
   .row > div { flex: 1; }
   .choice { display: flex; align-items: center; gap: .5rem; margin: .35rem 0; }
   .choice label { margin: 0; }
+  .other-wrap { margin: .5rem 0 0; }
+  .other-wrap input { width: 100%; }
   input[type="radio"], input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
   .buttons { display: flex; gap: .75rem; margin-top: 1.25rem; flex-wrap: wrap; }
   button { font: inherit; padding: .65rem 1.2rem; border-radius: .35rem; border: 1px solid #1b1b1b; cursor: pointer; }
@@ -51,7 +53,7 @@
 
   <p>Lapa Records gives you a chance to show the world what you can do. On 28 December 2026, blind and visually impaired musicians from around the world will come together for an online music competition, beginning at 2:00 PM.</p>
   <p>Organised by the music team of Ramakrishna Mission Blind Boys' Academy, Narendrapur, Kolkata 700103, West Bengal.</p>
-  <p>Whether you sing or play, there is a place for you on that stage. Vocalists are welcome, and instrumentalists may perform on the flute, guitar, mouth organ, harmonium, melodica, ukulele, tabla or violin.</p>
+  <p>Whether you sing or play, there is a place for you on that stage. Vocalists are welcome, and instrumentalists may play anything from the flute, guitar, harmonium, tabla and violin to the sitar, santoor, saxophone, drums or keyboard. If your instrument is not on the list, choose Other and type what you play.</p>
   <ol class="prizes">
     <li>First prize: Rs 75,000, together with a contract with Lapa Records to publish your music.</li>
     <li>Second prize: Rs 50,000.</li>
@@ -104,8 +106,8 @@
         <fieldset>
           <legend>Phone number</legend>
           <label for="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" value="+91 " autocomplete="tel" required aria-required="true" aria-describedby="phone-hint phone-err">
-          <p class="hint" id="phone-hint">The country code +91 is already filled in. Add your number after it.</p>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-required="true" aria-describedby="phone-hint phone-err">
+          <p class="hint" id="phone-hint">Include your country code, for example +91 for India or +44 for the United Kingdom.</p>
           <p class="hint" id="phone-err" hidden>Add your phone number to go on.</p>
         </fieldset>
       </div>
@@ -138,6 +140,25 @@
           <div class="choice"><input id="i-ukulele" name="instrument" type="radio" value="Ukulele"><label for="i-ukulele">Ukulele</label></div>
           <div class="choice"><input id="i-tabla" name="instrument" type="radio" value="Tabla"><label for="i-tabla">Tabla</label></div>
           <div class="choice"><input id="i-violin" name="instrument" type="radio" value="Violin"><label for="i-violin">Violin</label></div>
+          <div class="choice"><input id="i-piano" name="instrument" type="radio" value="Piano or keyboard"><label for="i-piano">Piano or keyboard</label></div>
+          <div class="choice"><input id="i-sitar" name="instrument" type="radio" value="Sitar"><label for="i-sitar">Sitar</label></div>
+          <div class="choice"><input id="i-sarod" name="instrument" type="radio" value="Sarod"><label for="i-sarod">Sarod</label></div>
+          <div class="choice"><input id="i-santoor" name="instrument" type="radio" value="Santoor"><label for="i-santoor">Santoor</label></div>
+          <div class="choice"><input id="i-veena" name="instrument" type="radio" value="Veena"><label for="i-veena">Veena</label></div>
+          <div class="choice"><input id="i-bansuri" name="instrument" type="radio" value="Bansuri"><label for="i-bansuri">Bansuri</label></div>
+          <div class="choice"><input id="i-saxophone" name="instrument" type="radio" value="Saxophone"><label for="i-saxophone">Saxophone</label></div>
+          <div class="choice"><input id="i-trumpet" name="instrument" type="radio" value="Trumpet"><label for="i-trumpet">Trumpet</label></div>
+          <div class="choice"><input id="i-drums" name="instrument" type="radio" value="Drums"><label for="i-drums">Drums</label></div>
+          <div class="choice"><input id="i-dholak" name="instrument" type="radio" value="Dholak"><label for="i-dholak">Dholak</label></div>
+          <div class="choice"><input id="i-mridangam" name="instrument" type="radio" value="Mridangam"><label for="i-mridangam">Mridangam</label></div>
+          <div class="choice"><input id="i-cello" name="instrument" type="radio" value="Cello"><label for="i-cello">Cello</label></div>
+          <div class="choice"><input id="i-mandolin" name="instrument" type="radio" value="Mandolin"><label for="i-mandolin">Mandolin</label></div>
+          <div class="choice"><input id="i-other" name="instrument" type="radio" value="Other"><label for="i-other">Other</label></div>
+          <div class="other-wrap">
+            <label for="instrument-other">If Other, what do you play?</label>
+            <input id="instrument-other" name="instrument-other" type="text" aria-describedby="instrument-err" disabled>
+          </div>
+          <p class="hint" id="instrument-err" hidden>Choose your instrument to go on.</p>
         </fieldset>
       </div>
 
@@ -238,9 +259,26 @@
     }
     if (step === 'phone') {
       var digits = document.getElementById('phone').value.replace(/[^0-9]/g, '');
-      var okPhone = digits.length >= 10;
+      // Anywhere in the world: long enough to be a real number, short enough to be one.
+      var okPhone = digits.length >= 7 && digits.length <= 15;
       showError('phone-err', !okPhone, 'Add your phone number to go on.');
       return okPhone;
+    }
+    if (step === 'instrument') {
+      var picked = document.querySelector('input[name="instrument"]:checked');
+      if (!picked) {
+        showError('instrument-err', true, 'Choose your instrument to go on.');
+        return false;
+      }
+      if (picked.value === 'Other') {
+        var mine = document.getElementById('instrument-other');
+        var named = mine.value.trim().length > 0;
+        mine.setAttribute('aria-invalid', named ? 'false' : 'true');
+        showError('instrument-err', !named, named ? '' : 'Type the instrument you play to go on.');
+        return named;
+      }
+      showError('instrument-err', false);
+      return true;
     }
     if (step === 'audition') {
       var files = document.getElementById('audition').files;
@@ -270,6 +308,13 @@
   });
 
   form.addEventListener('change', function (e) {
+    if (e.target.name === 'instrument') {
+      var otherField = document.getElementById('instrument-other');
+      var otherChosen = e.target.value === 'Other';
+      otherField.disabled = !otherChosen;
+      if (!otherChosen) otherField.value = '';
+      else otherField.focus();
+    }
     if (e.target.name === 'category') {
       var want = e.target.value === 'Instrumental';
       if (want !== instrumental) {
